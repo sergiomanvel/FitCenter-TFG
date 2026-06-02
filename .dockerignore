@@ -1,0 +1,34 @@
+# Reduzco el contexto que Docker envía al daemon en el build.
+# Mejora tiempos y evita copiar archivos que no son necesarios para producción.
+
+# Dependencias / builds del frontend (los regenero dentro del stage Node).
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+
+# Volcado SQL y migraciones: se importan a Railway desde mi equipo local, no entran en la imagen.
+database/
+
+# Documentación académica y de proyecto: no entra en el contexto de build.
+Guia/
+*.md
+!README.md
+
+# Archivos de IDE / entorno local que no aportan a producción.
+.vscode/
+.idea/
+.cursor/
+terminals/
+*.log
+*.bak
+*.tmp
+
+# Git no es necesario dentro de la imagen.
+.git/
+.gitignore
+.gitattributes
+
+# Cursor / Anthropic agent artifacts si existen.
+agent-transcripts/
+mcps/

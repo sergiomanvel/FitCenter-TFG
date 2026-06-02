@@ -1,0 +1,166 @@
+<!-- Bloque ejercicios trainer: alta/edición + listado del cliente seleccionado.
+     El formulario se envuelve en un .form-card con cabecera (title + subtitle) y
+     un grid de 6 columnas para distribuir los campos de forma ordenada. -->
+<div class="exercises-block">
+  <div class="form-card">
+    <div class="form-head">
+      <h3 class="form-head-title">
+        {{ form.id !== null ? 'Editar ejercicio' : 'Nuevo ejercicio' }}
+      </h3>
+      <p class="form-head-sub">
+        {{ form.id !== null
+            ? 'Actualiza los datos del ejercicio asignado a este cliente.'
+            : 'Define un nuevo ejercicio para el cliente seleccionado. Los campos con * son obligatorios.' }}
+      </p>
+    </div>
+
+    <form class="progress-form" (ngSubmit)="submit()">
+      <div class="progress-fields form-grid">
+        <div class="field col-3">
+          <label for="ex-name">Nombre *</label>
+          <input id="ex-name" type="text" name="ex_name" [(ngModel)]="form.name"
+            maxlength="150" placeholder="Ej. Sentadilla profunda" required />
+        </div>
+
+        <div class="field col-3">
+          <label for="ex-muscle">Grupo muscular *</label>
+          <input id="ex-muscle" type="text" name="ex_muscle" [(ngModel)]="form.muscle_group"
+            maxlength="80" placeholder="Ej. Piernas" required />
+        </div>
+
+        <div class="field col-2">
+          <label for="ex-series">Series *</label>
+          <input id="ex-series" type="number" name="ex_series" [(ngModel)]="form.series_count"
+            min="1" max="30" step="1" placeholder="Ej. 4" required />
+        </div>
+
+        <div class="field col-2">
+          <label for="ex-reps">Repeticiones *</label>
+          <input id="ex-reps" type="number" name="ex_reps" [(ngModel)]="form.reps"
+            min="1" max="200" step="1" placeholder="Ej. 10" required />
+        </div>
+
+        <div class="field col-2">
+          <label for="ex-rest">Descanso (s) *</label>
+          <input id="ex-rest" type="number" name="ex_rest" [(ngModel)]="form.rest_seconds"
+            min="0" max="600" step="5" placeholder="Ej. 60" required />
+        </div>
+
+        <div class="field col-3">
+          <label for="ex-image">Imagen del ejercicio (opcional)</label>
+          <input id="ex-image" type="text" name="ex_image" [(ngModel)]="form.image_url"
+            maxlength="500"
+            placeholder="/assets/exercises/sentadilla.jpg o https://..." />
+          <div class="exercise-image-preview" *ngIf="form.image_url.trim().length > 0">
+            <img [src]="form.image_url.trim()" alt="Vista previa de la imagen del ejercicio"
+              (error)="form.image_url = ''" />
+            <span class="exercise-image-preview-hint">Vista previa</span>
+          </div>
+        </div>
+
+        <div class="field col-3">
+          <label for="ex-notes">Notas (opcional)</label>
+          <input id="ex-notes" type="text" name="ex_notes" [(ngModel)]="form.notes"
+            maxlength="500" placeholder="Ej. Bajar controlando, espalda recta" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary btn-submit" [disabled]="saving">
+          {{ saving ? 'Guardando...' : (form.id !== null ? 'Guardar cambios' : 'Añadir ejercicio') }}
+        </button>
+        <button *ngIf="form.id !== null" type="button" class="btn-outline btn-sm" (click)="cancelEdit()" [disabled]="saving">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <p *ngIf="errorMsg" class="error">{{ errorMsg }}</p>
+  <p *ngIf="successMsg" class="success">{{ successMsg }}</p>
+
+  <h3 class="subsection-title">Ejercicios asignados</h3>
+
+  <p class="loading-text" *ngIf="loading">Cargando ejercicios...</p>
+
+  <div class="exercises-empty" *ngIf="!loading && !errorMsg && entries.length === 0">
+    <p class="exercises-empty-title">Aún no hay ejercicios asignados a este cliente.</p>
+    <p class="exercises-empty-sub">Crea el primero para que pueda verlo desde su panel.</p>
+  </div>
+
+  <ul class="exercise-list" *ngIf="!loading && entries.length > 0">
+    <li *ngFor="let e of entries" class="exercise-item" [class.exercise-item-active]="form.id === e.id">
+
+      <!-- Imagen 16:9 full-width si existe, placeholder con misma proporción si no -->
+      <div class="exercise-image-wrap" *ngIf="e.image_url">
+        <img class="exercise-image" [src]="e.image_url" [alt]="e.name" loading="lazy"
+          (error)="onImageError(e)" />
+      </div>
+      <div class="exercise-image-wrap exercise-image-wrap-empty" *ngIf="!e.image_url"
+           aria-hidden="true">
+        <div class="exercise-image-placeholder">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span class="exercise-image-placeholder-text">Sin imagen</span>
+        </div>
+      </div>
+
+      <div class="exercise-body">
+        <div class="exercise-head">
+          <div class="exercise-title">
+            <span class="exercise-name">{{ e.name }}</span>
+            <span class="exercise-tag">{{ e.muscle_group }}</span>
+          </div>
+          <div class="exercise-actions">
+            <button type="button" class="btn-outline btn-sm" (click)="edit(e)">Editar</button>
+            <button type="button" class="btn-danger btn-sm" (click)="openRemoveDialog(e)">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="exercise-meta">
+          <span><strong>{{ e.series_count }}</strong> series</span>
+          <span class="exercise-meta-sep">·</span>
+          <span><strong>{{ e.reps }}</strong> reps</span>
+          <span class="exercise-meta-sep">·</span>
+          <span>{{ e.rest_seconds }}s descanso</span>
+        </div>
+
+        <p class="exercise-notes" *ngIf="e.notes">{{ e.notes }}</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="confirm-backdrop" *ngIf="removeDialog.visible"
+       role="presentation"
+       (click)="closeRemoveDialog()">
+    <div class="confirm-modal" role="dialog" aria-modal="true"
+         [attr.aria-labelledby]="'exercise-remove-title'"
+         (click)="$event.stopPropagation()">
+      <span class="confirm-modal-icon" aria-hidden="true">!</span>
+
+      <div class="confirm-modal-content">
+        <h4 id="exercise-remove-title" class="confirm-modal-title">Eliminar ejercicio</h4>
+        <p class="confirm-modal-message">
+          ¿Eliminar el ejercicio "{{ removeDialog.exerciseName }}"?
+        </p>
+      </div>
+
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn-outline btn-sm"
+                [disabled]="removeDialog.busy"
+                (click)="closeRemoveDialog()">
+          Cancelar
+        </button>
+        <button type="button" class="btn-danger btn-sm"
+                [disabled]="removeDialog.busy"
+                (click)="confirmRemove()">
+          {{ removeDialog.busy ? 'Eliminando...' : 'Eliminar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

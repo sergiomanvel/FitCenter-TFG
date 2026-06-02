@@ -1,0 +1,441 @@
+/* Importamos dashboard-shared.css para que las reglas de .progress-fields,
+   .field, inputs, labels, btn-primary, btn-outline, etc. se compilen con el
+   _ngcontent de este componente (ViewEncapsulation.Emulated). Sin este import
+   esas reglas nunca se aplican dentro del componente hijo. */
+@import '../dashboard-shared.css';
+
+:host {
+  display: block;
+}
+
+.exercises-block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* =================== Form card =================== */
+.form-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px 22px 18px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed #eef2f7;
+}
+.form-head-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.005em;
+}
+.form-head-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+/* Convierto .progress-fields a grid solo dentro del form-card de ejercicios.
+   El shared usa flex-wrap; aquí tengo más especificidad y gano. */
+.form-card .progress-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin: 0;
+}
+
+/* Quito el min-width del shared para que el grid no fuerce desbordes. */
+.form-card .progress-fields .field {
+  min-width: 0;
+}
+
+.col-2 { grid-column: span 2; }
+.col-3 { grid-column: span 3; }
+.col-6 { grid-column: span 6; }
+
+/* =================== Inputs / selects dentro de la form-card ===================
+   El shared ya da border, radius, height, focus ring. Añadimos:
+   - width 100% para que rellenen su columna del grid
+   - placeholder más suave
+   - disabled visual
+*/
+.form-card .progress-fields input,
+.form-card .progress-fields select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-card .progress-fields input::placeholder {
+  color: #cbd5e1;
+}
+
+.form-card .progress-fields input:disabled,
+.form-card .progress-fields select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #f1f5f9;
+}
+
+/* =================== Form actions =================== */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed #eef2f7;
+}
+
+/* =================== Botón eliminar =================== */
+.btn-danger {
+  padding: 7px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #b91c1c;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.btn-danger:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  transform: translateY(-1px);
+}
+
+/* =================== Preview de imagen en el formulario =================== */
+.exercise-image-preview {
+  margin-top: 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: flex-start;
+  max-width: 200px;
+}
+.exercise-image-preview img {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  display: block;
+}
+.exercise-image-preview-hint {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* =================== Listado de ejercicios ===================
+   Cards verticales alineadas visualmente con trainer-recipes:
+   imagen 16:9 full-width arriba + body con padding cómodo.
+   Acento cromático: indigo (diferencia semántica vs verde de recetas).
+   ============================================================ */
+
+/* Grid de cards: 2 columnas en pantallas medianas/grandes, 1 en móvil. */
+.exercise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+/* Card vertical: imagen arriba (sin padding en el wrapper) + body padded. */
+.exercise-item {
+  background: #fafbfc;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.exercise-item:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+}
+
+.exercise-item-active {
+  border-color: #6366f1;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.16);
+  background: #eef2ff;
+}
+
+/* Imagen 16:9 ocupando el ancho completo de la card. */
+.exercise-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f1f5f9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder cuando no hay image_url: mismo tamaño 16:9, fondo rayado suave. */
+.exercise-image-wrap-empty {
+  background: repeating-linear-gradient(
+    45deg,
+    #f8fafc,
+    #f8fafc 10px,
+    #f1f5f9 10px,
+    #f1f5f9 20px
+  );
+  border-bottom: 1px dashed #e2e8f0;
+  color: #94a3b8;
+}
+
+.exercise-image-placeholder {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+}
+
+.exercise-image-placeholder-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Cuerpo de la card con el mismo spacing que recipe-body. */
+.exercise-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exercise-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.exercise-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.exercise-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Badge grupo muscular — acento indigo (vs verde de meal_type en recetas). */
+.exercise-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid #e0e7ff;
+}
+
+.exercise-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Línea de metadatos de entrenamiento. */
+.exercise-meta {
+  font-size: 0.92rem;
+  color: #475569;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  line-height: 1.4;
+}
+
+.exercise-meta strong { color: #0f172a; }
+
+.exercise-meta-sep {
+  color: #cbd5e1;
+  font-weight: 400;
+  user-select: none;
+}
+
+/* Caja de notas: fondo blanco dashed, igual que recipe-notes. */
+.exercise-notes {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  background: #fff;
+  border: 1px dashed #e2e8f0;
+  border-radius: 0.6rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+/* Estado vacío, mismo estilo que en recetas. */
+.exercises-empty {
+  background: #f8fafc;
+  border: 1px dashed #e5e7eb;
+  border-radius: 0.8rem;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.exercises-empty-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.exercises-empty-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* =================== Responsive =================== */
+
+/* Tablet: grid a 2 columnas del formulario. */
+@media (max-width: 1100px) {
+  .form-card .progress-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col-2, .col-3 { grid-column: span 1; }
+  .col-6 { grid-column: span 2; }
+}
+
+/* Móvil: formulario a 1 columna + lista de cards a 1 columna. */
+@media (max-width: 900px) {
+  .exercise-list { grid-template-columns: 1fr; gap: 14px; }
+}
+
+@media (max-width: 680px) {
+  .form-card { padding: 16px 14px 14px; }
+  .form-card .progress-fields { grid-template-columns: 1fr; gap: 12px; }
+  .col-2, .col-3, .col-6 { grid-column: span 1; }
+  .form-actions { padding-top: 12px; margin-top: 14px; }
+  .form-actions .btn-primary { width: 100%; justify-content: center; }
+  .exercise-image-preview { max-width: 100%; align-self: stretch; }
+  .exercise-image-preview img { max-width: 220px; }
+}
+
+@media (max-width: 600px) {
+  .exercise-head { flex-direction: column; align-items: stretch; }
+  .exercise-actions { justify-content: flex-end; gap: 0.5rem; }
+  .exercise-body { padding: 14px 16px; gap: 10px; }
+  .exercise-name { font-size: 1.05rem; }
+  .exercise-notes { font-size: 0.92rem; padding: 0.6rem 0.85rem; }
+  .btn-danger { padding: 9px 14px; font-size: 13px; min-height: 40px; }
+  .exercises-empty { align-items: stretch; }
+}
+
+/* =================== Modal confirmación borrado =================== */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.confirm-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirm-modal-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.confirm-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.confirm-modal-message {
+  margin: 4px 0 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.confirm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .confirm-modal { padding: 18px 16px 16px; }
+  .confirm-modal-actions { flex-direction: column-reverse; }
+  .confirm-modal-actions .btn-outline,
+  .confirm-modal-actions .btn-danger { width: 100%; }
+}

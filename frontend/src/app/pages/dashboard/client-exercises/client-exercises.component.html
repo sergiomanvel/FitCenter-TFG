@@ -1,0 +1,60 @@
+<!-- Vista cliente solo lectura: cards con cada ejercicio asignado.
+     Misma jerarquía visual que "Mis recetas": imagen 16:9 arriba como cabecera
+     de la card y el cuerpo (título, badge, meta y notas) debajo con padding. -->
+<section class="card card-progress card-exercises">
+  <div class="progress-head">
+    <div>
+      <h2>Mis ejercicios</h2>
+      <p class="placeholder">Estos son los ejercicios asignados por tu entrenador. Solo puedes consultarlos.</p>
+    </div>
+  </div>
+
+  <p class="loading-text" *ngIf="loading">Cargando ejercicios...</p>
+  <p *ngIf="errorMsg" class="error">{{ errorMsg }}</p>
+
+  <p class="empty" *ngIf="!loading && !errorMsg && entries.length === 0">
+    Tu entrenador todavía no te ha asignado ejercicios.
+  </p>
+
+  <ul class="exercise-list" *ngIf="!loading && entries.length > 0">
+    <li *ngFor="let e of entries" class="exercise-item">
+      <div class="exercise-image-wrap" [class.exercise-image-wrap-empty]="!e.image_url">
+        <img *ngIf="e.image_url" class="exercise-image" [src]="e.image_url" [alt]="e.name"
+          loading="lazy" (error)="onImageError(e)" />
+        <span *ngIf="!e.image_url" class="exercise-image-placeholder">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M6.5 6.5l11 11"/>
+            <path d="M21 21l-1-1"/>
+            <path d="M3 3l1 1"/>
+            <path d="M18 22l4-4"/>
+            <path d="M2 6l4-4"/>
+            <path d="M3 10l7-7"/>
+            <path d="M14 21l7-7"/>
+          </svg>
+          <span class="exercise-image-placeholder-text">Sin imagen</span>
+        </span>
+      </div>
+
+      <div class="exercise-body">
+        <div class="exercise-head">
+          <div class="exercise-title">
+            <span class="exercise-name">{{ e.name }}</span>
+            <span class="exercise-tag">{{ e.muscle_group }}</span>
+          </div>
+        </div>
+
+        <div class="exercise-meta">
+          <span><strong>{{ e.series_count }}</strong> series</span>
+          <span>·</span>
+          <span><strong>{{ e.reps }}</strong> reps</span>
+          <span>·</span>
+          <span>{{ e.rest_seconds }}s descanso</span>
+        </div>
+
+        <p class="exercise-notes" *ngIf="e.notes">{{ e.notes }}</p>
+      </div>
+    </li>
+  </ul>
+</section>

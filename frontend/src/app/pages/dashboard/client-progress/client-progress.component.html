@@ -1,0 +1,131 @@
+<!-- Módulo de seguimiento: peso, medidas corporales, gráfica Chart.js, tabla historial -->
+<section class="card card-progress">
+  <div class="progress-head">
+    <div>
+      <h2>Seguimiento de peso</h2>
+      <p class="placeholder">Registra mediciones para ver la evolución. Los datos se guardan en tu historial.</p>
+    </div>
+  </div>
+
+  <form class="progress-form" (ngSubmit)="submit()">
+    <h3 class="subsection-title subsection-first">Nueva medición</h3>
+    <div class="progress-fields">
+      <div class="field">
+        <label for="prog-date">Fecha</label>
+        <input id="prog-date" type="date" name="measured_at" [(ngModel)]="form.measured_at" required />
+      </div>
+      <div class="field">
+        <label for="prog-weight">Peso (kg) *</label>
+        <input id="prog-weight" type="number" name="weight_kg" [(ngModel)]="form.weight_kg"
+          min="30" max="250" step="0.1" placeholder="Ej. 72,5" required />
+      </div>
+      <div class="field field-grow">
+        <label for="prog-notes">Notas (opcional)</label>
+        <input id="prog-notes" type="text" name="notes" [(ngModel)]="form.notes"
+          maxlength="500" placeholder="Ej. Primera medición tras vacaciones" />
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Medidas corporales (opcional, en cm)</h3>
+    <div class="progress-fields">
+      <div class="field">
+        <label for="prog-arm">Brazo</label>
+        <input id="prog-arm" type="number" name="upper_arm_cm" [(ngModel)]="form.upper_arm_cm" min="1" max="300" step="0.1" placeholder="cm" />
+      </div>
+      <div class="field">
+        <label for="prog-chest">Pecho</label>
+        <input id="prog-chest" type="number" name="chest_cm" [(ngModel)]="form.chest_cm" min="1" max="300" step="0.1" placeholder="cm" />
+      </div>
+      <div class="field">
+        <label for="prog-stomach">Estómago</label>
+        <input id="prog-stomach" type="number" name="stomach_cm" [(ngModel)]="form.stomach_cm" min="1" max="300" step="0.1" placeholder="cm" />
+      </div>
+      <div class="field">
+        <label for="prog-waist">Cintura</label>
+        <input id="prog-waist" type="number" name="waist_cm" [(ngModel)]="form.waist_cm" min="1" max="300" step="0.1" placeholder="cm" />
+      </div>
+      <div class="field">
+        <label for="prog-hip">Cadera</label>
+        <input id="prog-hip" type="number" name="hip_cm" [(ngModel)]="form.hip_cm" min="1" max="300" step="0.1" placeholder="cm" />
+      </div>
+      <div class="field">
+        <label for="prog-glute">Glúteo</label>
+        <input id="prog-glute" type="number" name="glute_cm" [(ngModel)]="form.glute_cm" min="1" max="300" step="0.1" placeholder="cm" />
+      </div>
+      <div class="field">
+        <label for="prog-thigh">Muslo</label>
+        <input id="prog-thigh" type="number" name="thigh_cm" [(ngModel)]="form.thigh_cm" min="1" max="300" step="0.1" placeholder="cm" />
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary btn-submit" [disabled]="saving">
+      {{ saving ? 'Guardando...' : 'Registrar medición' }}
+    </button>
+  </form>
+
+  <p *ngIf="errorMsg" class="error">{{ errorMsg }}</p>
+  <p class="loading-text" *ngIf="loading">Cargando historial...</p>
+
+  <div class="chart-box" *ngIf="!loading && entries.length > 0">
+    <h3 class="subsection-title">Evolución</h3>
+    <div class="chart-inner">
+      <canvas #weightChart height="220"></canvas>
+    </div>
+  </div>
+
+  <p class="empty" *ngIf="!loading && !errorMsg && entries.length === 0">
+    Aún no hay mediciones. Registra tu primera pesada arriba.
+  </p>
+
+  <div class="comparison-box" *ngIf="comparison">
+    <h3 class="subsection-title">Última evolución</h3>
+    <div class="comparison-items">
+      <div class="comparison-item" *ngFor="let d of comparison">
+        <span class="comparison-label">{{ d.label }}:</span>
+        <span class="comparison-value">{{ d.current | number : '1.1-1' }} {{ d.unit }}</span>
+        <span class="comparison-diff"
+          [class.diff-up]="d.diff > 0"
+          [class.diff-down]="d.diff < 0"
+          [class.diff-zero]="d.diff === 0">
+          ({{ d.diff > 0 ? '+' : '' }}{{ d.diff | number : '1.1-1' }})
+        </span>
+      </div>
+    </div>
+  </div>
+  <p class="empty" *ngIf="!loading && entries.length === 1">
+    Todavía no hay suficientes registros para comparar.
+  </p>
+
+  <div class="table-wrap" *ngIf="!loading && entriesDesc.length > 0">
+    <h3 class="subsection-title">Historial</h3>
+    <table class="progress-table">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Peso (kg)</th>
+          <th>Medidas (cm)</th>
+          <th>Notas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of entriesDesc">
+          <td>{{ e.measured_at | date : 'dd/MM/yyyy' }}</td>
+          <td>{{ e.weight_kg | number : '1.1-2' }}</td>
+          <td class="measures-cell">
+            <ng-container *ngIf="e.upper_arm_cm || e.chest_cm || e.stomach_cm || e.waist_cm || e.hip_cm || e.glute_cm || e.thigh_cm; else noMeasures">
+              <span *ngIf="e.upper_arm_cm">Brazo: {{ e.upper_arm_cm }}</span>
+              <span *ngIf="e.chest_cm">Pecho: {{ e.chest_cm }}</span>
+              <span *ngIf="e.stomach_cm">Estómago: {{ e.stomach_cm }}</span>
+              <span *ngIf="e.waist_cm">Cintura: {{ e.waist_cm }}</span>
+              <span *ngIf="e.hip_cm">Cadera: {{ e.hip_cm }}</span>
+              <span *ngIf="e.glute_cm">Glúteo: {{ e.glute_cm }}</span>
+              <span *ngIf="e.thigh_cm">Muslo: {{ e.thigh_cm }}</span>
+            </ng-container>
+            <ng-template #noMeasures>—</ng-template>
+          </td>
+          <td>{{ e.notes || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

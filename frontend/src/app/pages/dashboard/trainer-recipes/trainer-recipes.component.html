@@ -1,0 +1,168 @@
+<!-- Bloque recetas trainer: alta/edición + listado del cliente seleccionado.
+     El formulario se envuelve en un .form-card con cabecera. Los campos de
+     texto corto van en una fila de 3 columnas y los textarea ocupan el ancho
+     completo (col-6). image_url y preparation_steps son opcionales. -->
+<div class="recipes-block">
+  <div class="form-card">
+    <div class="form-head">
+      <h3 class="form-head-title">
+        {{ form.id !== null ? 'Editar receta' : 'Nueva receta' }}
+      </h3>
+      <p class="form-head-sub">
+        {{ form.id !== null
+            ? 'Actualiza la receta asignada a este cliente.'
+            : 'Crea una nueva receta para el cliente seleccionado. Los campos con * son obligatorios.' }}
+      </p>
+    </div>
+
+    <form #recipeForm class="progress-form" (ngSubmit)="submit()">
+      <div class="progress-fields form-grid">
+        <div class="field col-2">
+          <label for="rc-name">Nombre *</label>
+          <input id="rc-name" type="text" name="rc_name" [(ngModel)]="form.name"
+            maxlength="150" placeholder="Ej. Avena con frutos rojos" required />
+        </div>
+
+        <div class="field col-2">
+          <label for="rc-meal">Tipo de comida *</label>
+          <select id="rc-meal" name="rc_meal" [(ngModel)]="form.meal_type" required>
+            <option value="" disabled>Selecciona...</option>
+            <option *ngFor="let m of mealTypes" [value]="m">{{ m }}</option>
+          </select>
+        </div>
+
+        <div class="field col-2">
+          <label for="rc-image">URL de la imagen (opcional)</label>
+          <input id="rc-image" type="text" name="rc_image" [(ngModel)]="form.image_url"
+            maxlength="500"
+            placeholder="https://... o /assets/recipes/ejemplo.jpg" />
+          <div class="recipe-image-preview" *ngIf="form.image_url.trim().length > 0">
+            <img [src]="form.image_url.trim()" alt="Vista previa de la imagen"
+              (error)="form.image_url = ''" />
+            <span class="recipe-image-preview-hint">Vista previa</span>
+          </div>
+        </div>
+
+        <div class="field field-full col-6">
+          <label for="rc-description">Descripción *</label>
+          <textarea id="rc-description" name="rc_description" [(ngModel)]="form.description"
+            maxlength="800" rows="3"
+            placeholder="Resumen breve de la receta" required></textarea>
+        </div>
+
+        <div class="field field-full col-6">
+          <label for="rc-ingredients">Ingredientes *</label>
+          <textarea id="rc-ingredients" name="rc_ingredients" [(ngModel)]="form.ingredients"
+            maxlength="1500" rows="4"
+            placeholder="Uno por línea o separados por punto y coma" required></textarea>
+        </div>
+
+        <div class="field field-full col-6">
+          <label for="rc-steps">Preparación paso a paso (opcional)</label>
+          <textarea id="rc-steps" name="rc_steps" [(ngModel)]="form.preparation_steps"
+            maxlength="2000" rows="6"
+            placeholder="Un paso por línea. Ej.&#10;Calienta la leche en un cazo&#10;Añade la avena y cocina 3 minutos"></textarea>
+          <small class="field-hint">Cada línea se mostrará como un paso numerado.</small>
+        </div>
+
+        <div class="field col-6">
+          <label for="rc-notes">Notas (opcional)</label>
+          <input id="rc-notes" type="text" name="rc_notes" [(ngModel)]="form.notes"
+            maxlength="500" placeholder="Ej. Ideal antes de entrenar" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary btn-submit" [disabled]="saving">
+          {{ saving ? 'Guardando...' : (form.id !== null ? 'Actualizar receta' : 'Añadir receta') }}
+        </button>
+        <button *ngIf="form.id !== null" type="button" class="btn-outline btn-sm" (click)="cancelEdit()" [disabled]="saving">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <p *ngIf="errorMsg" class="error">{{ errorMsg }}</p>
+  <p *ngIf="successMsg" class="success">{{ successMsg }}</p>
+
+  <h3 class="subsection-title">Recetas asignadas</h3>
+
+  <p class="loading-text" *ngIf="loading">Cargando recetas...</p>
+
+  <div class="recipes-empty" *ngIf="!loading && !errorMsg && entries.length === 0">
+    <p class="recipes-empty-title">Aún no hay recetas asignadas a este cliente.</p>
+    <p class="recipes-empty-sub">Crea la primera para que pueda verla desde su panel.</p>
+    <button type="button" class="btn-primary btn-sm" (click)="startCreate()">
+      Crear primera receta
+    </button>
+  </div>
+
+  <ul class="recipe-list" *ngIf="!loading && entries.length > 0">
+    <li *ngFor="let r of entries" class="recipe-item" [class.recipe-item-active]="form.id === r.id">
+      <div class="recipe-image-wrap" *ngIf="r.image_url">
+        <img class="recipe-image" [src]="r.image_url" [alt]="r.name" loading="lazy"
+          (error)="onImageError(r)" />
+      </div>
+
+      <div class="recipe-body">
+        <div class="recipe-head">
+          <div class="recipe-title">
+            <span class="recipe-name">{{ r.name }}</span>
+            <span class="recipe-tag">{{ r.meal_type }}</span>
+          </div>
+          <div class="recipe-actions">
+            <button type="button" class="btn-outline btn-sm" (click)="edit(r)">Editar</button>
+            <button type="button" class="btn-danger btn-sm" (click)="openRemoveDialog(r)">Eliminar</button>
+          </div>
+        </div>
+
+        <p class="recipe-description">{{ r.description }}</p>
+
+        <div class="recipe-ingredients">
+          <span class="recipe-ingredients-label">Ingredientes</span>
+          <p class="recipe-ingredients-text">{{ r.ingredients }}</p>
+        </div>
+
+        <div class="recipe-steps" *ngIf="stepsOf(r).length > 0">
+          <span class="recipe-steps-label">Preparación</span>
+          <ol class="recipe-steps-list">
+            <li *ngFor="let step of stepsOf(r)">{{ step }}</li>
+          </ol>
+        </div>
+
+        <p class="recipe-notes" *ngIf="r.notes">{{ r.notes }}</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="confirm-backdrop" *ngIf="removeDialog.visible"
+       role="presentation"
+       (click)="closeRemoveDialog()">
+    <div class="confirm-modal" role="dialog" aria-modal="true"
+         [attr.aria-labelledby]="'recipe-remove-title'"
+         (click)="$event.stopPropagation()">
+      <span class="confirm-modal-icon" aria-hidden="true">!</span>
+
+      <div class="confirm-modal-content">
+        <h4 id="recipe-remove-title" class="confirm-modal-title">Eliminar receta</h4>
+        <p class="confirm-modal-message">
+          ¿Eliminar la receta "{{ removeDialog.recipeName }}"?
+        </p>
+      </div>
+
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn-outline btn-sm"
+                [disabled]="removeDialog.busy"
+                (click)="closeRemoveDialog()">
+          Cancelar
+        </button>
+        <button type="button" class="btn-danger btn-sm"
+                [disabled]="removeDialog.busy"
+                (click)="confirmRemove()">
+          {{ removeDialog.busy ? 'Eliminando...' : 'Eliminar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

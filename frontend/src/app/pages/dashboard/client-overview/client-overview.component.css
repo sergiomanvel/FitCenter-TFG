@@ -1,0 +1,31 @@
+@import '../dashboard-shared.css';
+
+:host { display: block; }
+
+/* Solo tweaks puntuales: el resto lo aporta dashboard-shared.css (.card, .info-grid, .info-item...). */
+:host-context(.client-shell) .card-overview-head h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+:host-context(.client-shell) .card-overview-head p.placeholder {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 4px 0 14px;
+  border: none;
+  padding: 0;
+}
+
+:host-context(.client-shell) .info-grid { margin-top: 4px; }
+
+:host-context(.client-shell) .whatsapp-actions {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+@media (max-width: 600px) {
+  :host-context(.client-shell) .info-grid { grid-template-columns: 1fr; }
+}

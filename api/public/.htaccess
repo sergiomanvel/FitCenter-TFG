@@ -1,0 +1,8 @@
+# Todo va a index.php salvo archivos o carpetas que existan de verdad.
+# Sin RewriteBase: vale en XAMPP (/ProyectoTFG/api/public/) y en Railway (Alias /api).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>

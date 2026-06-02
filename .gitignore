@@ -1,0 +1,55 @@
+# =============================================================================
+# .gitignore - FITCENTER (TFG DAW)
+# Raíz del repo: aplica a backend (api/), frontend/, database/ y docs.
+# El frontend tiene su propio .gitignore (Angular CLI); este lo complementa.
+# =============================================================================
+
+# --- Dependencias y artefactos de build -------------------------------------
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.angular/
+**/.angular/
+vendor/
+**/vendor/
+coverage/
+
+# --- Variables de entorno y secretos ----------------------------------------
+.env
+.env.*
+*.pem
+*.key
+
+# --- Logs y temporales ------------------------------------------------------
+*.log
+*.bak
+*.tmp
+tmp/
+tmp-import/
+
+# --- Sistema operativo / IDE -----------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.history/
+
+# --- Herramientas locales (Cursor / agentes) -------------------------------
+.cursor/
+agent-transcripts/
+mcps/
+terminals/
+
+# --- Documentación académica / memoria (no se sube al repo) ----------------
+Guia/
+*.md
+!/README.md
+
+# --- NO ignorar (whitelist explícita por claridad) -------------------------
+!Dockerfile
+!apache-fitcenter.conf
+!.dockerignore
+!database/schema.sql
+!database/proyecto_tfg.sql
+!database/migration_*.sql

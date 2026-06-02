@@ -1,0 +1,310 @@
+/* ==========================================================
+   Estilos de la pantalla de login.
+   - Split 45 / 55 (visual / formulario)
+   - Branding con icono SVG
+   - Card de formulario con foco indigo
+   ========================================================== */
+
+.login-wrapper {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.login-layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ============ Panel visual izquierdo (45%) ============ */
+.login-visual {
+  position: relative;
+  flex: 0 0 45%;
+  overflow: hidden;
+  background: #0f172a;
+  background-image: url('https://images.unsplash.com/photo-1579364046732-c21c2177730d?auto=format&fit=crop&w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.9) 0%, rgba(79, 70, 229, 0.45) 100%);
+}
+
+.login-visual-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 3.5rem 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.45);
+  color: #fff;
+}
+
+.brand-name {
+  color: #f8fafc;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.visual-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.visual-chip {
+  width: fit-content;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.55);
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.18);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.visual-copy h2 {
+  margin: 0 0 1.1rem;
+  color: #f8fafc;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.visual-copy h2 span {
+  color: #818cf8;
+}
+
+.visual-copy p {
+  margin: 0 0 1.6rem;
+  color: #cbd5e1;
+  font-size: 0.98rem;
+  max-width: 24rem;
+  line-height: 1.6;
+}
+
+.visual-copy ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.visual-copy li {
+  position: relative;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  padding-left: 1.15rem;
+}
+
+.visual-copy li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #818cf8;
+}
+
+.visual-footer {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+
+/* ============ Panel formulario (55%) ============ */
+.login-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: #fff;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 28rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  padding: 2.4rem 2.2rem;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.login-brand .brand-mark.mobile {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+}
+
+.login-brand h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.heading {
+  margin-bottom: 1.6rem;
+}
+
+.heading h2 {
+  margin: 0 0 0.35rem;
+  color: #0f172a;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.login-form .field {
+  margin-bottom: 0.95rem;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #475569;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.login-form input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  background: #f9fafb;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+  outline: none;
+}
+
+.login-form input::placeholder {
+  color: #9ca3af;
+}
+
+.login-form input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+  background: #fff;
+}
+
+.login-form button {
+  width: 100%;
+  margin-top: 0.55rem;
+  border: none;
+  border-radius: 0.65rem;
+  padding: 0.78rem 1rem;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.login-form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
+}
+
+.login-form button:disabled {
+  opacity: 0.7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #991b1b;
+  font-size: 0.85rem;
+  margin: 0 0 0.7rem;
+  padding: 0.55rem 0.8rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.55rem;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1200px) {
+  .login-card {
+    max-width: 26rem;
+    padding: 2.1rem 2rem;
+  }
+  .login-visual { flex: 0 0 42%; }
+}
+
+@media (max-width: 960px) {
+  .login-visual { display: none; }
+  .login-panel { padding: 1.5rem 1.25rem; }
+  .login-card { max-width: 26rem; padding: 1.8rem 1.4rem; }
+  .heading h2 { font-size: 1.45rem; }
+  .subtitle { font-size: 0.9rem; }
+
+  /* Touch targets cómodos en móvil: inputs 44px y botón submit 48px. */
+  .login-form input {
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+    min-height: 44px;
+  }
+  .login-form button { min-height: 48px; font-size: 1rem; padding: 0.85rem 1rem; }
+}
+
+@media (max-width: 420px) {
+  .login-card { padding: 1.5rem 1.2rem; border-radius: 14px; }
+  .heading { margin-bottom: 1.3rem; }
+  .heading h2 { font-size: 1.3rem; }
+}

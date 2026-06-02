@@ -1,0 +1,52 @@
+<!-- Vista cliente solo lectura: tarjetas con cada receta asignada.
+     Mantengo paridad visual con el panel del trainer (imagen, badge, ingredientes,
+     pasos numerados y notas), pero sin acciones de edición/borrado. -->
+<section class="card card-progress card-recipes">
+  <div class="progress-head">
+    <div>
+      <h2>Mis recetas</h2>
+      <p class="placeholder">Estas son las recetas asignadas por tu entrenador. Solo puedes consultarlas.</p>
+    </div>
+  </div>
+
+  <p class="loading-text" *ngIf="loading">Cargando recetas...</p>
+  <p *ngIf="errorMsg" class="error">{{ errorMsg }}</p>
+
+  <p class="empty" *ngIf="!loading && !errorMsg && entries.length === 0">
+    Tu entrenador todavía no te ha asignado recetas.
+  </p>
+
+  <ul class="recipe-list" *ngIf="!loading && entries.length > 0">
+    <li *ngFor="let r of entries" class="recipe-item">
+      <div class="recipe-image-wrap" *ngIf="r.image_url">
+        <img class="recipe-image" [src]="r.image_url" [alt]="r.name" loading="lazy"
+          (error)="onImageError(r)" />
+      </div>
+
+      <div class="recipe-body">
+        <div class="recipe-head">
+          <div class="recipe-title">
+            <span class="recipe-name">{{ r.name }}</span>
+            <span class="recipe-tag">{{ r.meal_type }}</span>
+          </div>
+        </div>
+
+        <p class="recipe-description">{{ r.description }}</p>
+
+        <div class="recipe-ingredients">
+          <span class="recipe-ingredients-label">Ingredientes</span>
+          <p class="recipe-ingredients-text">{{ r.ingredients }}</p>
+        </div>
+
+        <div class="recipe-steps" *ngIf="stepsOf(r).length > 0">
+          <span class="recipe-steps-label">Preparación</span>
+          <ol class="recipe-steps-list">
+            <li *ngFor="let step of stepsOf(r)">{{ step }}</li>
+          </ol>
+        </div>
+
+        <p class="recipe-notes" *ngIf="r.notes">{{ r.notes }}</p>
+      </div>
+    </li>
+  </ul>
+</section>

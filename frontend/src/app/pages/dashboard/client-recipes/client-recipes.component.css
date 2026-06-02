@@ -1,0 +1,219 @@
+/* Estilos del listado solo lectura de recetas para el rol client.
+   Reutilizamos la familia visual premium ya aplicada en client-progress / client-exercises.
+*/
+
+:host {
+  display: block;
+}
+
+/* Card "product UI" coherente. El acento verde queda solo en el chip de la receta. */
+:host-context(.client-shell) .card.card-recipes {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:host-context(.client-shell) .card.card-recipes h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+:host-context(.client-shell) .card.card-recipes .placeholder {
+  margin: 4px 0 14px;
+  padding: 0;
+  border: none;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.recipe-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.recipe-item {
+  background: #fafbfc;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.recipe-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+.recipe-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.recipe-item:hover {
+  border-color: #a7f3d0;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+}
+
+.recipe-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.recipe-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.recipe-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.recipe-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid #d1fae5;
+}
+
+.recipe-description {
+  margin: 0;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.recipe-ingredients {
+  background: #fff;
+  border: 1px dashed #e2e8f0;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.recipe-ingredients-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.recipe-ingredients-text {
+  margin: 0;
+  color: #1e293b;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.recipe-steps {
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 0.6rem;
+  padding: 0.65rem 0.9rem 0.65rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.recipe-steps-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.recipe-steps-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: #1e293b;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.recipe-steps-list li::marker {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.recipe-notes {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: #fffbeb;
+  border: 1px dashed #fde68a;
+  border-radius: 0.6rem;
+  color: #92400e;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  /* Una sola columna en móvil para que las imágenes 16:9 luzcan a buen tamaño. */
+  .recipe-list { grid-template-columns: 1fr; gap: 14px; }
+}
+
+@media (max-width: 600px) {
+  .recipe-body { padding: 14px 16px; gap: 10px; }
+  .recipe-name { font-size: 1.05rem; }
+  .recipe-description { font-size: 0.92rem; }
+  .recipe-ingredients,
+  .recipe-steps { padding: 0.7rem 0.85rem; }
+}
+
+.empty,
+.loading-text {
+  font-size: 0.95rem;
+  padding: 0.9rem 1rem;
+  background: #f8fafc;
+  border: 1px dashed #e5e7eb;
+  border-radius: 0.7rem;
+  color: #475569;
+  margin-top: 1rem;
+}
+
+.error {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}

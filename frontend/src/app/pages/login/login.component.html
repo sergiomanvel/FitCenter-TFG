@@ -1,0 +1,64 @@
+<!-- Panel visual a la izquierda (45%) y formulario a la derecha (55%). En móvil el panel visual se oculta. -->
+<div class="login-wrapper">
+  <div class="login-layout">
+    <!-- Panel izquierdo con imagen de fondo. En móvil se oculta. -->
+    <aside class="login-visual" aria-hidden="true">
+      <div class="login-visual-overlay"></div>
+      <div class="login-visual-content">
+        <div class="brand-top">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+          </span>
+          <span class="brand-name">FITCENTER</span>
+        </div>
+
+        <div class="visual-copy">
+          <span class="visual-chip">Plataforma de entrenamiento</span>
+          <h2>Entrena mejor.<br><span>Evoluciona</span> más.</h2>
+          <p>
+            Seguimiento personalizado del progreso, gestión de clientes y planes adaptados
+            a cada persona.
+          </p>
+          <ul>
+            <li>Seguimiento de peso y medidas corporales</li>
+            <li>Comparativa de evolución reciente</li>
+            <li>Gestión de entrenadores y clientes</li>
+          </ul>
+        </div>
+
+        <p class="visual-footer">FITCENTER · Plataforma Fitness Coaching</p>
+      </div>
+    </aside>
+
+    <!-- Panel con el formulario de login. -->
+    <section class="login-panel">
+      <div class="login-card">
+        <!-- Logo visible solo en móvil (cuando el panel izquierdo está oculto). -->
+        <div class="login-brand">
+          <span class="brand-mark mobile">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+          </span>
+          <h1>FITCENTER</h1>
+        </div>
+
+        <div class="heading">
+          <h2>Iniciar sesión</h2>
+          <p class="subtitle">Accede a tu cuenta para continuar</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="login-form" autocomplete="on">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" [(ngModel)]="email" name="email" required placeholder="tu@email.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <input id="password" type="password" [(ngModel)]="password" name="password" required placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <p class="error" *ngIf="error">{{ error }}</p>
+          <button type="submit" [disabled]="loading">{{ loading ? 'Entrando...' : 'Entrar' }}</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

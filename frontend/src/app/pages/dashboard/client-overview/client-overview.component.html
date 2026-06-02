@@ -1,0 +1,36 @@
+<!-- Tarjeta única: muestro estado de carga, error, datos y WhatsApp -->
+<section class="card card-overview">
+  <div class="card-overview-head">
+    <div>
+      <h2>Mi información</h2>
+      <p class="placeholder">
+        Planes detallados y sesiones: en evolución. Usa el módulo de peso y WhatsApp con tu entrenador.
+      </p>
+    </div>
+  </div>
+
+  <p class="loading-text" *ngIf="loading">Cargando...</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <div *ngIf="!loading && !error && clientData" class="info-grid">
+    <div class="info-item">
+      <span class="info-label">Nombre</span>
+      <span class="info-value">{{ clientData.name }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Entrenador</span>
+      <span class="info-value">{{ clientData.trainer_name }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && clientData" class="whatsapp-actions">
+    <!-- Solo muestro el enlace si getTrainerWhatsappUrl() devuelve una URL. -->
+    <a *ngIf="getTrainerWhatsappUrl() as waUrl" class="btn-whatsapp" [href]="waUrl" target="_blank" rel="noopener noreferrer">
+      <span class="btn-whatsapp-icon" aria-hidden="true">💬</span>
+      Escribir por WhatsApp a mi entrenador
+    </a>
+    <p *ngIf="!getTrainerWhatsappUrl()" class="whatsapp-missing">
+      Tu entrenador no tiene teléfono registrado; no se puede abrir WhatsApp desde aquí.
+    </p>
+  </div>
+</section>

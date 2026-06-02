@@ -1,0 +1,1734 @@
+@import './dashboard-shared.css';
+
+/* ============================================================
+   Variables CSS del shell: sidebar oscura, topbar blanca, cards limpias.
+   ============================================================ */
+:host {
+  --bg-app: #f1f5f9;
+  --side-bg: #0f172a;
+  --side-border: rgba(255, 255, 255, 0.07);
+  --side-fg: #f8fafc;
+  --side-muted: #64748b;
+  --side-accent-bg: rgba(99, 102, 241, 0.18);
+  --side-accent-fg: #c7d2fe;
+  --topbar-bg: #ffffff;
+  --topbar-border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --card-radius: 16px;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --indigo: #4f46e5;
+  --indigo-2: #6366f1;
+  --violet: #7c3aed;
+  --teal: #0d9488;
+  --amber: #f59e0b;
+}
+
+.app-layout {
+  min-height: 100vh;
+  background: var(--bg-app);
+}
+
+/* =================== Sidebar =================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  background: var(--side-bg);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+}
+
+.sidebar-logo {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--side-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-2) 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(79, 70, 229, 0.55);
+  flex-shrink: 0;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-brand-name {
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sidebar-brand-sub {
+  color: #475569;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.sidebar-role-wrap {
+  padding: 12px 18px 4px;
+}
+
+.sidebar-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(99, 102, 241, 0.14);
+  color: #a5b4fc;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.sidebar-role-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--indigo-2);
+}
+
+.sidebar-role-pill[data-role="trainer"] {
+  background: rgba(13, 148, 136, 0.18);
+  color: #5eead4;
+  border-color: rgba(13, 148, 136, 0.35);
+}
+.sidebar-role-pill[data-role="trainer"] .sidebar-role-dot { background: #14b8a6; }
+
+.sidebar-role-pill[data-role="admin"] {
+  background: rgba(124, 58, 237, 0.18);
+  color: #c4b5fd;
+  border-color: rgba(124, 58, 237, 0.35);
+}
+.sidebar-role-pill[data-role="admin"] .sidebar-role-dot { background: #a78bfa; }
+
+.sidebar-nav {
+  flex: 1;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--side-muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.sidebar-nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.sidebar-nav-item.active {
+  background: var(--side-accent-bg);
+  color: var(--side-accent-fg);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--indigo-2);
+}
+
+.sidebar-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+
+.sidebar-nav-item.active .sidebar-nav-icon { opacity: 1; }
+
+.sidebar-footer {
+  padding: 12px 14px 16px;
+  border-top: 1px solid var(--side-border);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.sidebar-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--indigo);
+}
+
+.sidebar-user-avatar[data-role="admin"]   { background: var(--violet); }
+.sidebar-user-avatar[data-role="trainer"] { background: var(--teal); }
+.sidebar-user-avatar[data-role="client"]  { background: var(--indigo); }
+
+.sidebar-user-text { min-width: 0; flex: 1; }
+
+.sidebar-user-email {
+  display: block;
+  color: #e2e8f0;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--side-muted);
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--side-border);
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  text-decoration: none;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar-logout:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+/* =================== Main area + Topbar =================== */
+.main-area {
+  margin-left: 240px;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: var(--topbar-bg);
+  height: 58px;
+  border-bottom: 1px solid var(--topbar-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.topbar-title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-role-badge {
+  background: var(--indigo);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.topbar-role-badge[data-role="admin"]   { background: var(--violet); }
+.topbar-role-badge[data-role="trainer"] { background: var(--teal); }
+.topbar-role-badge[data-role="client"]  { background: var(--indigo); }
+
+.topbar-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--indigo);
+}
+
+.topbar-avatar[data-role="admin"]   { background: var(--violet); }
+.topbar-avatar[data-role="trainer"] { background: var(--teal); }
+.topbar-avatar[data-role="client"]  { background: var(--indigo); }
+
+/* Botón logout en topbar móvil (oculto en desktop; la sidebar ya lo expone).
+   Cumple área táctil 36px + foco accesible. */
+.topbar-logout-mobile {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--topbar-border);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.topbar-logout-mobile:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+/* =================== Bottom navigation móvil =================== */
+/* Visible solo en pantallas estrechas. Se monta al final del shell del
+   dashboard. Reusa los handlers (click) existentes de los items del sidebar. */
+/* =================== Botón scroll to top =================== */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--indigo-2, #6366f1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+  transition: background 0.15s, transform 0.15s, opacity 0.2s;
+  opacity: 0.85;
+}
+
+.scroll-top-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+.mobile-bottom-nav-item {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: #475569;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  min-height: 56px;
+  position: relative;
+  transition: color 0.15s, background 0.15s;
+}
+
+.mobile-bottom-nav-item.active {
+  color: #818cf8;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.mobile-bottom-nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--indigo-2);
+  border-radius: 0 0 3px 3px;
+}
+
+.mobile-bottom-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.mobile-bottom-nav-item.active .mobile-bottom-nav-icon { opacity: 1; }
+
+.mobile-bottom-nav-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-bottom-nav-item.active .mobile-bottom-nav-label {
+  font-weight: 700;
+}
+
+/* Botón "Volver a clientes" para trainer cuando hay cliente seleccionado en móvil. */
+.trainer-mobile-back {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #eef2ff;
+  color: var(--indigo);
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  align-self: flex-start;
+  margin-bottom: 4px;
+  min-height: 40px;
+}
+
+.trainer-mobile-back:hover { background: #e0e7ff; }
+
+/* =================== Main content =================== */
+.main-content {
+  padding: 28px 24px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.role-greeting { display: flex; flex-direction: column; gap: 4px; }
+
+.role-greeting h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.role-greeting p { margin: 0; color: var(--text-muted); font-size: 13px; }
+
+/* =================== KPI grid =================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* En admin solo hay 2 KPI cards (entrenadores y clientes), así que el grid
+   se ajusta a 2 columnas para evitar huecos vacíos donde antes estaba la
+   tarjeta "Media clientes / entrenador". El grid del trainer mantiene 3. */
+.admin-shell .kpi-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  padding: 20px 22px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  background: rgba(79, 70, 229, 0.10);
+  color: var(--indigo);
+}
+.kpi-card-icon[data-tone="violet"] { background: rgba(124, 58, 237, 0.10); color: var(--violet); }
+.kpi-card-icon[data-tone="teal"]   { background: rgba(13, 148, 136, 0.10); color: var(--teal); }
+.kpi-card-icon[data-tone="indigo"] { background: rgba(79, 70, 229, 0.10); color: var(--indigo); }
+.kpi-card-icon[data-tone="amber"]  { background: rgba(245, 158, 11, 0.10); color: var(--amber); }
+
+.kpi-card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 5px;
+  word-break: break-word;
+}
+
+.kpi-card-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+.kpi-card-sub   { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+
+/* =================== Status chip =================== */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-chip-active {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.status-chip .status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #059669;
+  flex-shrink: 0;
+}
+
+/* =================== Shells por rol (containers) =================== */
+.client-shell,
+.trainer-shell,
+.admin-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =================== Tarjetas por rol =================== */
+/* Cards limpias: sin border-left de color, sombra suave, radius 16. */
+.admin-shell .card,
+.trainer-shell .card,
+.client-shell .card {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 24px;
+}
+
+.admin-shell .card h2,
+.trainer-shell .card h2,
+.client-shell .card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.admin-shell .card .placeholder,
+.trainer-shell .card .placeholder,
+.client-shell .card .placeholder {
+  margin: 3px 0 16px;
+  font-size: 12px;
+  color: var(--text-subtle);
+  border: none;
+  padding: 0;
+}
+
+.admin-shell .card-head,
+.trainer-shell .card-head,
+.client-shell .card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.admin-shell .count-chip,
+.trainer-shell .count-chip,
+.client-shell .count-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.8rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 700;
+  font-size: 11px;
+  border: 1px solid #e0e7ff;
+}
+
+/* =================== Filas de lista (admin/trainer) =================== */
+.admin-shell .item-list,
+.trainer-shell .item-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-shell .client-row,
+.trainer-shell .client-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fafbfc;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.admin-shell .client-row:hover,
+.trainer-shell .client-row:hover {
+  border-color: #e0e7ff;
+  background: #fff;
+}
+
+.trainer-shell .client-row-active {
+  border-color: var(--indigo) !important;
+  background: #eef2ff !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.row-header,
+.client-row-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.row-text,
+.client-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.row-avatar,
+.client-avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  background: linear-gradient(135deg, var(--indigo), var(--indigo-2));
+}
+
+.row-avatar[data-tone="violet"],
+.client-avatar[data-tone="violet"] { background: linear-gradient(135deg, var(--violet), #9333ea); }
+.row-avatar[data-tone="teal"],
+.client-avatar[data-tone="teal"]   { background: linear-gradient(135deg, var(--teal), #14b8a6); }
+.row-avatar[data-tone="indigo"],
+.client-avatar[data-tone="indigo"] { background: linear-gradient(135deg, var(--indigo), var(--indigo-2)); }
+
+.client-row-text .item-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.row-text .item-email,
+.client-row-text .item-email {
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+.admin-shell .reassign-group,
+.trainer-shell .reassign-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-shell .input-inline,
+.admin-shell .reassign-group select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f9fafb;
+  font-size: 12px;
+  color: var(--text);
+  min-width: 9rem;
+  flex: 1 1 9rem;
+}
+
+.admin-shell .input-inline:focus,
+.admin-shell .reassign-group select:focus {
+  outline: none;
+  border-color: var(--indigo-2);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  background: #fff;
+}
+
+.admin-shell .input-phone { flex: 0 1 11rem; min-width: 8rem; }
+
+/* =================== Botones ===================
+   .btn-primary, .btn-primary:hover/:disabled, .btn-sm, .btn-outline viven
+   en dashboard-shared.css (importado al inicio). Aquí solo extensiones
+   propias del shell (.btn-submit, .btn-emerald, .btn-cancel, .btn-save,
+   .btn-page-action, .btn-view, .btn-close, .btn-danger). */
+.btn-submit {
+  margin-top: 4px;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+/* =================== Form fields (admin) =================== */
+.admin-shell .trainer-form .progress-fields,
+.trainer-shell .progress-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  margin: 0 0 14px;
+}
+
+.admin-shell .trainer-form .field-grow,
+.trainer-shell .progress-fields .field-grow { grid-column: 1 / -1; }
+
+.admin-shell .field,
+.trainer-shell .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+.admin-shell label,
+.trainer-shell label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-subtle);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-shell input,
+.admin-shell select,
+.trainer-shell input,
+.trainer-shell select {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  font-size: 13px;
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.admin-shell input:focus,
+.admin-shell select:focus,
+.trainer-shell input:focus,
+.trainer-shell select:focus {
+  outline: none;
+  border-color: var(--indigo-2);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  background: #fff;
+}
+
+/* =================== Tabs pill segmentado =================== */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 4px 0 0;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.tab-bar .tab {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.tab-bar .tab:hover { color: var(--text); }
+
+.tab-bar .tab.tab-active {
+  background: #fff;
+  color: var(--indigo);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* =================== Trainer subsections / progreso =================== */
+.trainer-shell .subsection-title {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+
+.trainer-shell .subsection-first { margin-top: 2px; }
+
+/* .trainer-shell .comparison-box / .comparison-items / .comparison-item /
+   .comparison-label / .comparison-value / .comparison-diff / .diff-* /
+   .table-wrap / .progress-table / .measures-cell viven en dashboard-shared.css.
+   El scope .trainer-shell era redundante: las reglas del shared aplican igual
+   dentro de .trainer-shell con resultado visual idéntico. */
+
+.trainer-shell .empty,
+.trainer-shell .loading-text,
+.admin-shell .empty,
+.admin-shell .loading-text {
+  font-size: 13px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px dashed #e2e8f0;
+  border-radius: 10px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* =================== Sidebar nav: flecha activa =================== */
+.sidebar-nav-label { flex: 1; }
+
+.sidebar-nav-active-arrow {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* =================== Admin: Page head (cabecera de sección) =================== */
+.admin-shell .page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-shell .page-head-text h1 {
+  margin: 0 0 3px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.admin-shell .page-head-text p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.admin-shell .btn-page-action {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+  letter-spacing: -0.01em;
+}
+
+/* Botón verde para "Nuevo cliente".
+   Como .btn-primary se importa antes y .btn-emerald aparece
+   después en este mismo archivo, gana por orden de cascada (misma especificidad).
+   Por eso no necesita !important. */
+.btn-emerald {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  box-shadow: 0 1px 4px rgba(5, 150, 105, 0.3);
+}
+
+.btn-emerald:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.34);
+}
+
+/* Mensaje de éxito a nivel de página (alineado con header). */
+.admin-shell .page-feedback { margin: 0; }
+
+/* =================== Admin: Card de creación con icono coloreado =================== */
+.admin-shell .card-create-entity { padding: 24px; }
+
+.admin-shell .card-create-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.admin-shell .card-create-head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.admin-shell .card-create-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(124, 58, 237, 0.10);
+  color: var(--violet);
+}
+
+.admin-shell .card-create-icon[data-tone="violet"]  { background: #f5f3ff; color: var(--violet); }
+.admin-shell .card-create-icon[data-tone="emerald"] { background: #ecfdf5; color: #059669; }
+
+.admin-shell .form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+  align-items: center;
+}
+
+.admin-shell .btn-cancel {
+  background: #f1f5f9;
+  color: #64748b;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.admin-shell .btn-cancel:hover { background: #e2e8f0; color: var(--text); }
+
+/* =================== Admin: Tablero overview (2 columnas) =================== */
+.admin-shell .overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.admin-shell .overview-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.admin-shell .overview-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.admin-shell .overview-card-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-shell .overview-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-shell .overview-card-icon[data-tone="violet"]  { background: #f5f3ff; color: var(--violet); }
+.admin-shell .overview-card-icon[data-tone="indigo"]  { background: #eff6ff; color: var(--indigo); }
+
+.admin-shell .overview-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.admin-shell .overview-card-count {
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+.admin-shell .overview-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.admin-shell .overview-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #fff;
+}
+
+.admin-shell .overview-row.zebra { background: #fafbfc; }
+.admin-shell .overview-row:last-child { border-bottom: none; }
+
+.admin-shell .overview-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-shell .overview-row-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-shell .overview-row-sub {
+  font-size: 11px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-shell .overview-row-count {
+  font-size: 11px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.admin-shell .overview-card .empty {
+  margin: 16px 20px;
+}
+
+/* =================== Admin: Card que contiene la tabla =================== */
+.admin-shell .card-table {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.admin-shell .card-table-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-shell .card-table-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-shell .card-table-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-shell .card-table-icon[data-tone="violet"]  { background: #f5f3ff; color: var(--violet); }
+.admin-shell .card-table-icon[data-tone="indigo"]  { background: #eff6ff; color: var(--indigo); }
+
+.admin-shell .card-table-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.admin-shell .table-scroll {
+  overflow-x: auto;
+}
+
+.admin-shell .admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-shell .admin-table thead tr {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-shell .admin-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-subtle);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-shell .admin-table tbody tr {
+  background: #fff;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.admin-shell .admin-table tbody tr.zebra { background: #fafbfc; }
+.admin-shell .admin-table tbody tr:last-child { border-bottom: none; }
+
+.admin-shell .admin-table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.admin-shell .admin-table .td-avatar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.admin-shell .admin-table .td-avatar-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.admin-shell .admin-table .td-email {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: nowrap;
+}
+
+.admin-shell .admin-table .td-input {
+  padding: 8px 16px;
+  min-width: 150px;
+}
+
+.admin-shell .admin-table .td-input .input-inline {
+  width: 100%;
+  min-width: 0;
+  flex: none;
+}
+
+.admin-shell .admin-table .td-actions { white-space: nowrap; }
+
+.admin-shell .admin-table .th-actions { text-align: left; }
+
+.admin-shell .btn-save {
+  background: var(--indigo);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(79, 70, 229, 0.3);
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.admin-shell .btn-save:hover { background: #4338ca; }
+
+/* Botón Eliminar (admin): rojo suave coherente con .btn-danger de los hijos. */
+.admin-shell .btn-danger {
+  margin-left: 8px;
+  padding: 7px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.admin-shell .btn-danger:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  transform: translateY(-1px);
+}
+
+.admin-shell .btn-danger:active { transform: translateY(0); }
+
+/* =================== Admin: Empty state =================== */
+.admin-shell .empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-subtle);
+}
+
+.admin-shell .empty-state-icon {
+  display: inline-flex;
+  margin-bottom: 14px;
+  opacity: 0.4;
+}
+
+.admin-shell .empty-state-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 4px;
+}
+
+.admin-shell .empty-state-sub {
+  font-size: 13px;
+  margin: 0;
+}
+
+.admin-shell .loading-inline {
+  margin: 24px 20px;
+}
+
+/* =================== Mensajes feedback =================== */
+.admin-shell .error,
+.trainer-shell .error,
+.client-shell .error,
+.admin-shell .success,
+.trainer-shell .success,
+.client-shell .success {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-shell .error,
+.trainer-shell .error,
+.client-shell .error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.admin-shell .success,
+.trainer-shell .success,
+.client-shell .success {
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+/* =================== Trainer client list custom =================== */
+.trainer-shell .card-clients .client-row {
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+.trainer-shell .client-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 12px;
+}
+
+.trainer-shell .client-row-text .item-name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+.trainer-shell .btn-view {
+  background: #eef2ff;
+  color: var(--indigo);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* Wrapper que agrupa WhatsApp + Ver progreso a la derecha de cada cliente. */
+.trainer-shell .client-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Versión compacta de .btn-whatsapp para el listado de clientes del trainer.
+   El botón grande sigue siendo el de client-overview (cliente → entrenador). */
+.trainer-shell .btn-whatsapp-sm {
+  padding: 7px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  gap: 6px;
+}
+
+.trainer-shell .btn-view:hover:not(:disabled) {
+  background: #e0e7ff;
+  transform: none;
+  box-shadow: none;
+}
+
+.trainer-shell .btn-close { padding: 7px 12px; }
+
+/* =================== Responsive ===================
+   En móvil: la sidebar desaparece y la navegación pasa a la bottom-nav fija.
+   La topbar queda compacta con avatar e icono de logout.
+   El main reserva 88px de padding-bottom para no quedar tapado por la bottom-nav.
+*/
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main-area { margin-left: 0; }
+  .main-content { padding: 18px 14px 88px; gap: 18px; }
+
+  .kpi-grid { grid-template-columns: 1fr; gap: 14px; }
+  .admin-shell .kpi-grid { grid-template-columns: 1fr; }
+  .trainer-shell .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  .topbar { padding: 0 14px; height: 54px; gap: 8px; }
+  .topbar-title { font-size: 14px; }
+  .topbar-role-badge {
+    background: rgba(99, 102, 241, 0.10);
+    color: var(--indigo);
+    border: 1px solid rgba(99, 102, 241, 0.30);
+    border-radius: 20px;
+    padding: 2px 8px;
+  }
+  .topbar-role-badge[data-role="admin"]   { background: rgba(124, 58, 237, 0.10); color: var(--violet); border-color: rgba(124, 58, 237, 0.30); }
+  .topbar-role-badge[data-role="trainer"] { background: rgba(13, 148, 136, 0.10); color: var(--teal);   border-color: rgba(13, 148, 136, 0.30); }
+  .topbar-role-badge[data-role="client"]  { background: rgba(79, 70, 229, 0.10); color: var(--indigo); border-color: rgba(79, 70, 229, 0.30); }
+  .topbar-logout-mobile { display: inline-flex; }
+
+  /* En móvil el botón sube por encima de la barra de navegación inferior (~56px + safe area). */
+  .scroll-top-btn {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    right: 16px;
+  }
+
+  /* Bottom navigation visible solo en móvil. */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    align-items: stretch;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  .mobile-bottom-nav .mobile-bottom-nav-item {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .mobile-bottom-nav .mobile-bottom-nav-item.active {
+    color: #818cf8;
+    background: rgba(99, 102, 241, 0.15);
+  }
+
+  .mobile-bottom-nav .mobile-bottom-nav-icon {
+    opacity: 0.65;
+  }
+
+  .mobile-bottom-nav .mobile-bottom-nav-item.active .mobile-bottom-nav-icon {
+    opacity: 1;
+  }
+
+  /* Formularios trainer/admin: una sola columna en móvil. */
+  .admin-shell .trainer-form .progress-fields,
+  .trainer-shell .progress-fields { grid-template-columns: 1fr; }
+
+  /* Touch targets cómodos en móvil: inputs / selects / botones primarios 44px. */
+  .admin-shell input,
+  .admin-shell select,
+  .trainer-shell input,
+  .trainer-shell select {
+    height: 44px;
+    font-size: 14px;
+  }
+  .btn-primary,
+  .btn-submit,
+  .admin-shell .btn-save,
+  .admin-shell .btn-page-action {
+    min-height: 44px;
+  }
+  .btn-submit { padding: 12px 20px; }
+  .trainer-shell .btn-view { min-height: 40px; padding: 9px 14px; }
+
+  /* Tab bar full-width y segmentado en móvil. */
+  .tab-bar {
+    width: 100%;
+    display: flex;
+    overflow-x: visible;
+  }
+  .tab-bar .tab {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  /* En móvil, oculta la lista de clientes cuando hay uno seleccionado para dar pantalla completa al detalle. */
+  .trainer-shell .card-clients.card-clients-mobile-hidden { display: none; }
+
+  /* Mostrar botón "Volver a clientes" sólo en móvil. */
+  .trainer-shell .trainer-mobile-back { display: inline-flex; }
+
+  /* Card-head con título + botón "Cerrar": apila verticalmente en móvil. */
+  .trainer-shell .card-trainer-progress .card-head { flex-direction: column; align-items: flex-start; }
+  .trainer-shell .card-trainer-progress .card-head .btn-close { display: none; }
+
+  /* Trainer mobile: client-row compacta. */
+  .trainer-shell .card-clients .client-row { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+  .trainer-shell .card-clients .btn-view { width: 100%; justify-content: center; }
+  .trainer-shell .card-clients .client-row-info { gap: 12px; }
+  /* En móvil agrupo WhatsApp + Ver progreso en una fila y dejo que ambos ocupen mitad del ancho. */
+  .trainer-shell .card-clients .client-row-actions { width: 100%; }
+  .trainer-shell .card-clients .client-row-actions .btn-whatsapp-sm { flex: 1; }
+  .trainer-shell .card-clients .client-row-actions .btn-view { flex: 1; }
+}
+
+/* ============================================================
+   Tabla admin → cards en móvil (<640px). En lugar de scroll horizontal
+   pesado, cada fila se renderiza como una card apilada con etiquetas.
+   ============================================================ */
+@media (max-width: 640px) {
+  .admin-shell .table-scroll { overflow-x: visible; }
+  .admin-shell .admin-table { display: block; }
+  .admin-shell .admin-table thead { display: none; }
+  .admin-shell .admin-table tbody { display: block; }
+  .admin-shell .admin-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #fff !important;
+  }
+  .admin-shell .admin-table tbody tr.zebra { background: #fafbfc !important; }
+  .admin-shell .admin-table td {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: none;
+  }
+  /* Cada celda lleva su etiqueta como pseudo-elemento usando data-label vía contenido por defecto.
+     Para no requerir data-attrs en el HTML, etiquetamos por orden de columna con :nth-of-type. */
+  .admin-shell .admin-table .td-avatar { gap: 12px; }
+  .admin-shell .admin-table .td-email {
+    font-size: 11px;
+    color: var(--text-subtle);
+    flex-wrap: wrap;
+    white-space: normal;
+    word-break: break-all;
+  }
+  .admin-shell .admin-table .td-input {
+    padding: 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .admin-shell .admin-table .td-input::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-subtle);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  /* Etiquetas por posición (tabla entrenadores y clientes comparten orden similar). */
+  .admin-shell .admin-table .td-input:nth-of-type(3)::before { content: 'Nombre'; }
+  .admin-shell .admin-table .td-input:nth-of-type(4)::before { content: 'Teléfono'; }
+  .admin-shell .admin-table .td-input:nth-of-type(5)::before { content: 'Entrenador'; }
+  .admin-shell .admin-table td:nth-of-type(2)::before {
+    content: 'Email';
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-subtle);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  /* Estado: chip con etiqueta minimalista. */
+  .admin-shell .admin-table td:has(.status-chip)::before { content: ''; }
+  /* Acciones full-width al final de la card. */
+  .admin-shell .admin-table .td-actions {
+    margin-top: 6px;
+    justify-content: stretch;
+  }
+  .admin-shell .admin-table .td-actions .btn-save {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+  /* Avatar muestra "X clientes" como subtítulo en card. */
+  .admin-shell .admin-table .td-avatar-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-subtle);
+  }
+}
+
+@media (max-width: 1100px) {
+  .admin-shell .overview-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .admin-shell .page-head { gap: 10px; }
+  .admin-shell .page-head-text h1 { font-size: 17px; }
+  .admin-shell .btn-page-action { padding: 8px 14px; font-size: 12px; }
+  .admin-shell .card-create-entity,
+  .admin-shell .card-table { border-radius: 14px; }
+  .admin-shell .card-create-entity { padding: 18px; }
+  .admin-shell .card-create-head { margin-bottom: 14px; }
+  .admin-shell .admin-table { font-size: 12px; }
+  .admin-shell .admin-table th,
+  .admin-shell .admin-table td { padding: 9px 12px; }
+  .admin-shell .admin-table .td-input { padding: 6px 12px; min-width: 120px; }
+  .admin-shell .overview-card-head,
+  .admin-shell .card-table-head { padding: 14px 16px; }
+  .admin-shell .overview-row { padding: 10px 16px; gap: 10px; }
+  .admin-shell .overview-row-count { display: none; }
+  .admin-shell .overview-row-text { flex: 1 1 auto; }
+}
+
+@media (max-width: 600px) {
+  .topbar-role-badge { display: none; }
+  .admin-shell .reassign-group .input-inline,
+  .admin-shell .reassign-group select,
+  .admin-shell .reassign-group .btn-sm { flex: 1 1 100%; width: 100%; }
+  .role-greeting h1 { font-size: 18px; }
+  .admin-shell .card,
+  .trainer-shell .card,
+  .client-shell .card { padding: 18px; }
+  .admin-shell .card.card-table,
+  .admin-shell .card.card-create-entity,
+  .admin-shell .overview-card { padding: 0; }
+  .admin-shell .card.card-create-entity { padding: 16px; }
+  .tab-bar { width: 100%; overflow-x: auto; }
+  .admin-shell .form-actions { flex-wrap: wrap; }
+  .admin-shell .form-actions .btn-primary,
+  .admin-shell .form-actions .btn-cancel { width: 100%; justify-content: center; }
+  .admin-shell .admin-table .td-email { display: none; }
+  .admin-shell .admin-table th:nth-child(2) { display: none; }
+}
+
+/* ============================================================
+   Modal local de confirmación de borrado
+   ------------------------------------------------------------
+   Evita usar confirm() nativo para que el aviso encaje con el
+   resto del shell (cards blancas, indigo + rojo suave).
+   Es un componente puramente local de DashboardComponent.
+   ============================================================ */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: confirm-fade-in 0.14s ease-out;
+}
+
+.confirm-modal {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  padding: 28px 28px 24px;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: confirm-pop-in 0.18s ease-out;
+}
+
+.confirm-modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #b91c1c;
+  flex-shrink: 0;
+}
+
+.confirm-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.confirm-modal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.confirm-modal-message {
+  margin: 0;
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.confirm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.confirm-modal .btn-cancel {
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.confirm-modal .btn-cancel:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.confirm-modal .btn-cancel:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Variante "sólida" del botón Eliminar dentro del modal: la acción destructiva
+   debe destacar como botón primario del cuadro, no como botón secundario. */
+.confirm-modal .btn-danger-solid {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.3);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.confirm-modal .btn-danger-solid:hover:not(:disabled) {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.confirm-modal .btn-danger-solid:active:not(:disabled) { transform: translateY(0); }
+.confirm-modal .btn-danger-solid:disabled { opacity: 0.7; cursor: not-allowed; }
+
+@keyframes confirm-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes confirm-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@media (max-width: 560px) {
+  .confirm-modal { padding: 22px 20px 20px; gap: 14px; border-radius: 14px; }
+  .confirm-modal-title { font-size: 16px; }
+  .confirm-modal-actions { flex-direction: column-reverse; align-items: stretch; }
+  .confirm-modal .btn-cancel,
+  .confirm-modal .btn-danger-solid { width: 100%; padding: 11px 16px; }
+}
